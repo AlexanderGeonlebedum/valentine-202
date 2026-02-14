@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 500px;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            animation: fadeIn 1.5s ease;
+            
+            z-index: 10;
+        }
+
+      
+
+        p {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: #ff4b5c;
+            color: white;
+            transition: 0.3s;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: #ff2e44;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background: #444;
+        }
+
+        #noBtn:hover {
+            background: #222;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -10px;
+            color: #ff4b5c;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+            100% { transform: translateY(-120vh) translateX(40px); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+   body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            min-height: 100vh; /* allows page to grow */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* start at top so long text fits */
+            text-align: center;
+            color: #fff;
+            padding: 40px 20px; /* spacing for small screens */
+            overflow-y: auto; /* enables scrolling */
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="container">
+       <h1>💘 Happy Valentine My Love 💘</h1> <p>Hi Love, you've been missed, I miss spending time with you.</p> <p>It's that time of the year again but I feel like it's overrated because I don't need one day in a year to tell you I love you or how much I have loved you, because I take a look at you and I think, "Look at this girl, I'm going to love her forever and ever".</p> <p>I find myself always falling in love with you, over and over again, and I am happy about that because it always feels like a new love that makes my heart feel jumpy and excited.</p> <p>You're the most outstanding, adorable, amazing and beautiful girl I ever met and I'm always going to love you because it'd be impossible not to.</p> <p>No matter where you are, or what you're doing or who you're with, I will always, honestly and truly love you because I love everything about you.</p> <p>I can't wait to be with you and spend the days with you alone and let my wild thoughts become reality.</p> <p>I love you darling. Happy Valentine Beautiful xo.</p>
+        <button class="btn" onclick="alert('Really, huh… hope you weren’t forced to?\n\nGreat. We’re having dinner at Gloria Osteria at 8:30pm.\nDress code: sexy casual easy to access.❤️')">I love you too!!!</button>
+
+        <button class="btn" id="noBtn" onclick="alert('You thought so 😏')">No</button>
+    </div>
+
+    <script>
+        // Make the NO button disappear after 3 seconds
+        setTimeout(() => {
+            const noButton = document.getElementById("noBtn");
+            if (noButton) {
+                noButton.style.display = "none";
+            }
+        }, 3000);
+
+        // Floating hearts generator
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (20 + Math.random() * 20) + "px";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
